@@ -1,0 +1,20 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg3)"/>
+  <rect x="120" y="100" width="960" height="600" rx="24" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="170" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#E0F2FE">Weather Dashboard</text>
+  <text x="170" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#BAE6FD">API Based Mini Project</text>
+  <circle cx="910" cy="240" r="55" fill="#FDE68A"/>
+  <ellipse cx="840" cy="258" rx="65" ry="35" fill="#E2E8F0"/>
+  <ellipse cx="930" cy="270" rx="85" ry="38" fill="#CBD5E1"/>
+  <rect x="170" y="320" width="860" height="320" rx="16" fill="#111827"/>
+  <text x="220" y="390" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#F8FAFC">Delhi</text>
+  <text x="220" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700" fill="#7DD3FC">29°C</text>
+  <text x="220" y="505" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#CBD5E1">Humidity: 58% • Wind: 10 km/h</text>
+  <text x="220" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#94A3B8">REST API • JavaScript • Data Handling</text>
+</svg>

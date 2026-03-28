@@ -1,0 +1,24 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg4)"/>
+  <rect x="120" y="100" width="960" height="600" rx="24" fill="#030712" stroke="#A78BFA" stroke-opacity="0.5"/>
+  <text x="170" y="185" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#EDE9FE">DSA Progress Tracker</text>
+  <text x="170" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#C4B5FD">Learning and Practice Tool</text>
+  <rect x="170" y="290" width="860" height="370" rx="16" fill="#111827"/>
+  <text x="220" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#E5E7EB">Progress Overview</text>
+  <rect x="220" y="390" width="760" height="26" rx="13" fill="#1F2937"/>
+  <rect x="220" y="390" width="500" height="26" rx="13" fill="#8B5CF6"/>
+  <text x="740" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#D1D5DB">Solved: 132 / 200</text>
+  <rect x="220" y="445" width="24" height="24" rx="4" fill="#22C55E"/>
+  <text x="260" y="463" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#E5E7EB">Arrays and Strings</text>
+  <rect x="220" y="490" width="24" height="24" rx="4" fill="#3B82F6"/>
+  <text x="260" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#E5E7EB">Trees and Graphs</text>
+  <rect x="220" y="535" width="24" height="24" rx="4" fill="#F59E0B"/>
+  <text x="260" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#E5E7EB">Dynamic Programming</text>
+  <text x="220" y="615" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#A78BFA">React • Local Storage • Charts • Tracking</text>
+</svg>

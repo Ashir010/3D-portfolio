@@ -5,32 +5,32 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
+    title: "Student Portfolio",
+    category: "Personal Website",
+    tools: "React, TypeScript, GSAP, Responsive UI",
+    image: "/images/student-portfolio.svg",
+    link: "https://github.com/Ashir010",
   },
   {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
+    title: "Task Manager App",
+    category: "Productivity Web App",
+    tools: "JavaScript, Node.js, Express, MongoDB",
+    image: "/images/task-manager.svg",
+    link: "https://github.com/Ashir010",
   },
   {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
+    title: "Weather Dashboard",
+    category: "API Based Mini Project",
+    tools: "REST API, HTML/CSS, JavaScript, Data Handling",
+    image: "/images/weather-dashboard.svg",
+    link: "https://github.com/Ashir010",
   },
   {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
+    title: "DSA Progress Tracker",
+    category: "Learning and Practice Tool",
+    tools: "React, Local Storage, Charts, Problem Tracking",
+    image: "/images/dsa-tracker.svg",
+    link: "https://github.com/Ashir010",
   },
 ];
 
@@ -64,7 +64,7 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          My <span>Projects</span>
         </h2>
 
         <div className="carousel-wrapper">
