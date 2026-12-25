@@ -21,7 +21,6 @@ const Navbar = () => {
     });
 
     smoother.scrollTop(0);
-    smoother.paused(true);
 
     const links = Array.from(
       document.querySelectorAll<HTMLAnchorElement>(".header ul a")
