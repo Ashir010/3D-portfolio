@@ -11,7 +11,7 @@ const projects = [
       "A single-page agency showcase built around a scroll-driven stacked-card deck across 6 specialist teams (3D, SaaS motion, editing, podcasts, UGC, and on-site shoots), paired with a validated dynamic enquiry API.",
     tools:
       "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Resend API",
-    image: "/images/promotion-preview.svg",
+    image: "/images/promotion-preview.jpg",
     link: "https://github.com/Ashir010/PRO",
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     description:
       "A desktop portal for managing student internships end-to-end—covering internship listings, applications, resume uploads, daily logbooks, and status history with role-based login and BCrypt password hashing.",
     tools: "Java 17, Swing, FlatLaf UI, MySQL (JDBC), Maven, jBCrypt",
-    image: "/images/internship-portal-preview.svg",
+    image: "/images/internship-portal-preview.jpg",
     link: "https://github.com/Ashir010/Java-Project",
   },
   {
@@ -29,7 +29,7 @@ const projects = [
     description:
       "Built for HackBMU 8.0—turns uploaded PDF study notes into structured summaries, auto-generated MCQ quizzes, and a bilingual (English & Hinglish) AI tutor chat powered by a full-stack React + Express/Prisma backend.",
     tools: "React 18, Vite, PDF.js, Express 5, Prisma ORM, OpenAI API, Zod",
-    image: "/images/ai-study-buddy-preview.svg",
+    image: "/images/ai-study-buddy-preview.jpg",
     link: "https://github.com/Ashir010/HackBMU8.0",
   },
 ];
