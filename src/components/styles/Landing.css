@@ -19,13 +19,17 @@
   left: 0%;
   z-index: 15;
   position: fixed;
-  width: 300px;
-  height: 300px;
-  background-color: #22d3ee;
-  box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
-  filter: blur(60px);
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.45) 0%,
+    rgba(0, 180, 180, 0.18) 38%,
+    rgba(34, 211, 238, 0) 70%
+  );
   border-radius: 50%;
-  animation: loadingCircle 5s linear infinite;
+  transform: translate(-55%, -55%);
+  pointer-events: none;
 }
 
 .nav-fade {
@@ -55,17 +59,20 @@
 .landing-circle2 {
   top: 50%;
   right: 0%;
-  transform: translate(calc(100% - 2px), -50%);
+  transform: translate(55%, -50%);
   z-index: 9;
   position: fixed;
   display: none;
-  width: 300px;
-  height: 300px;
-  background-color: #22d3ee;
-  box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
-  filter: blur(50px);
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.42) 0%,
+    rgba(0, 180, 180, 0.16) 38%,
+    rgba(34, 211, 238, 0) 70%
+  );
   border-radius: 50%;
-  animation: loadingCircle2 5s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes loadingCircle2 {
@@ -91,18 +98,21 @@
 
 .character-rim {
   position: absolute;
-  width: 400px;
-  height: 400px;
+  width: 600px;
+  height: 600px;
   z-index: 1;
-  background-color: #22d3ee;
-  transform: translate(-50%, 36%) scaleX(1.4);
-  box-shadow: inset 66px 35px 85px 0px rgba(0, 180, 180, 0.65);
-  filter: blur(50px);
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.45) 0%,
+    rgba(0, 180, 180, 0.18) 40%,
+    rgba(34, 211, 238, 0) 72%
+  );
   border-radius: 50%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, 100%) scale(1.4);
   opacity: 0;
+  pointer-events: none;
 }
 
 .character-model {

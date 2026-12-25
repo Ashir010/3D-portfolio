@@ -1,14 +1,34 @@
 import * as THREE from "three";
 import gsap from "gsap";
 
+let intensityInterval: ReturnType<typeof setInterval> | undefined;
+let screenLightTimeline: gsap.core.Timeline | undefined;
+let activeCharTimelines: gsap.core.Timeline[] = [];
+let activeAllTimeline: gsap.core.Timeline | undefined;
+
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
-  let intensity: number = 0;
-  setInterval(() => {
+  if (intensityInterval) {
+    clearInterval(intensityInterval);
+    intensityInterval = undefined;
+  }
+  if (screenLightTimeline) {
+    screenLightTimeline.kill();
+    screenLightTimeline = undefined;
+  }
+  activeCharTimelines.forEach((tl) => {
+    tl.scrollTrigger?.kill();
+    tl.kill();
+  });
+  activeCharTimelines = [];
+
+  let intensity = 0;
+  intensityInterval = setInterval(() => {
     intensity = Math.random();
   }, 200);
+
   const tl1 = gsap.timeline({
     scrollTrigger: {
       trigger: ".landing-section",
@@ -36,6 +56,8 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
+  activeCharTimelines.push(tl1, tl2, tl3);
+
   let screenLight: any, monitor: any;
   character?.children.forEach((object: any) => {
     if (object.name === "Plane004") {
@@ -52,15 +74,17 @@ export function setCharTimeline(
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#B0F5EA");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
-        emissiveIntensity: () => intensity * 8,
-        duration: () => Math.random() * 0.6,
-        delay: () => Math.random() * 0.1,
-      });
+      screenLightTimeline = gsap
+        .timeline({ repeat: -1, repeatRefresh: true })
+        .to(object.material, {
+          emissiveIntensity: () => intensity * 8,
+          duration: () => Math.random() * 0.6,
+          delay: () => Math.random() * 0.1,
+        });
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
       tl1
@@ -85,20 +109,34 @@ export function setCharTimeline(
           { pointerEvents: "none", x: "-12%", delay: 2, duration: 5 },
           0
         )
-        .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
-        .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
-        .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
-        .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
+        .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0);
+
+      if (neckBone) {
+        tl2.to(neckBone.rotation, { x: 0.6, delay: 2, duration: 3 }, 0);
+      }
+      if (monitor) {
+        tl2
+          .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
+          .fromTo(
+            monitor.position,
+            { y: -10, z: 2 },
+            { y: 0, z: 0, delay: 1.5, duration: 3 },
+            0
+          );
+      }
+      if (screenLight) {
+        tl2.to(
+          screenLight.material,
+          { opacity: 1, duration: 0.8, delay: 4.5 },
+          0
+        );
+      }
+
+      tl2
         .fromTo(
           ".what-box-in",
           { display: "none" },
           { display: "flex", duration: 0.1, delay: 6 },
-          0
-        )
-        .fromTo(
-          monitor.position,
-          { y: -10, z: 2 },
-          { y: 0, z: 0, delay: 1.5, duration: 3 },
           0
         )
         .fromTo(
@@ -128,11 +166,18 @@ export function setCharTimeline(
         },
       });
       tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
+      activeCharTimelines.push(tM2);
     }
   }
 }
 
 export function setAllTimeline() {
+  if (activeAllTimeline) {
+    activeAllTimeline.scrollTrigger?.kill();
+    activeAllTimeline.kill();
+    activeAllTimeline = undefined;
+  }
+
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".career-section",
@@ -142,6 +187,8 @@ export function setAllTimeline() {
       invalidateOnRefresh: true,
     },
   });
+  activeAllTimeline = careerTimeline;
+
   careerTimeline
     .fromTo(
       ".career-timeline",
@@ -149,7 +196,6 @@ export function setAllTimeline() {
       { maxHeight: "100%", duration: 0.5 },
       0
     )
-
     .fromTo(
       ".career-timeline",
       { opacity: 0 },
@@ -187,5 +233,26 @@ export function setAllTimeline() {
       { y: 0, duration: 0.5, delay: 0.2 },
       0
     );
+  }
+}
+
+export function disposeCharTimeline() {
+  if (intensityInterval) {
+    clearInterval(intensityInterval);
+    intensityInterval = undefined;
+  }
+  if (screenLightTimeline) {
+    screenLightTimeline.kill();
+    screenLightTimeline = undefined;
+  }
+  activeCharTimelines.forEach((tl) => {
+    tl.scrollTrigger?.kill();
+    tl.kill();
+  });
+  activeCharTimelines = [];
+  if (activeAllTimeline) {
+    activeAllTimeline.scrollTrigger?.kill();
+    activeAllTimeline.kill();
+    activeAllTimeline = undefined;
   }
 }

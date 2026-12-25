@@ -10,28 +10,40 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (percent < 100) return;
+    let isLoadedTimer: ReturnType<typeof setTimeout> | undefined;
+    const loadedTimer = setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
+      isLoadedTimer = setTimeout(() => {
         setIsLoaded(true);
       }, 1000);
     }, 600);
-  }
+    return () => {
+      clearTimeout(loadedTimer);
+      if (isLoadedTimer) clearTimeout(isLoadedTimer);
+    };
+  }, [percent]);
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
+    if (!isLoaded) return;
+    let cancelled = false;
+    setClicked(true);
+    setTimeout(async () => {
+      if (cancelled) return;
+      try {
+        const module = await import("./utils/initialFX");
+        module.initialFX?.();
+      } catch (err) {
+        console.error("Initial animation failed, continuing app load.", err);
+      } finally {
+        setIsLoading(false);
       }
-    });
-  }, [isLoaded]);
+    }, 900);
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;

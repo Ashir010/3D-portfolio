@@ -15,7 +15,7 @@ const projects = [
     title: "Task Manager App",
     category: "Productivity Web App",
     tools: "JavaScript, Node.js, Express, MongoDB",
-    image: "/images/task-manager.svg",
+    image: "/images/node.webp",
     link: "https://github.com/Ashir010",
   },
   {
@@ -29,7 +29,7 @@ const projects = [
     title: "DSA Progress Tracker",
     category: "Learning and Practice Tool",
     tools: "React, Local Storage, Charts, Problem Tracking",
-    image: "/images/dsa-tracker.svg",
+    image: "/images/react.webp",
     link: "https://github.com/Ashir010",
   },
 ];

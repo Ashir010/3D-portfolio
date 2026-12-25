@@ -64,6 +64,13 @@
 @media only screen and (min-width: 900px) {
   .navbar-connect {
     display: block;
+    max-width: calc(100% - 520px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .header ul {
+    margin-left: 24px;
   }
 }
 @media only screen and (min-width: 1200px) {

@@ -11,26 +11,51 @@ import HoverLinks from "./HoverLinks";
 
 const SocialIcons = () => {
   useEffect(() => {
-    const social = document.getElementById("social") as HTMLElement;
+    const social = document.getElementById("social");
+    if (!social) return;
+
+    const cleanups: Array<() => void> = [];
 
     social.querySelectorAll("span").forEach((item) => {
       const elem = item as HTMLElement;
       const link = elem.querySelector("a") as HTMLElement;
+      if (!link) return;
 
-      const rect = elem.getBoundingClientRect();
+      let rect = elem.getBoundingClientRect();
       let mouseX = rect.width / 2;
       let mouseY = rect.height / 2;
-      let currentX = 0;
-      let currentY = 0;
+      let currentX = mouseX;
+      let currentY = mouseY;
+      let rafId: number | null = null;
+
+      link.style.setProperty("--siLeft", `${currentX}px`);
+      link.style.setProperty("--siTop", `${currentY}px`);
 
       const updatePosition = () => {
-        currentX += (mouseX - currentX) * 0.1;
-        currentY += (mouseY - currentY) * 0.1;
+        currentX += (mouseX - currentX) * 0.15;
+        currentY += (mouseY - currentY) * 0.15;
 
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
 
-        requestAnimationFrame(updatePosition);
+        if (
+          Math.abs(mouseX - currentX) > 0.15 ||
+          Math.abs(mouseY - currentY) > 0.15
+        ) {
+          rafId = requestAnimationFrame(updatePosition);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const startLoop = () => {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(updatePosition);
+        }
+      };
+
+      const onMouseEnter = () => {
+        rect = elem.getBoundingClientRect();
       };
 
       const onMouseMove = (e: MouseEvent) => {
@@ -44,16 +69,30 @@ const SocialIcons = () => {
           mouseX = rect.width / 2;
           mouseY = rect.height / 2;
         }
+        startLoop();
       };
 
-      document.addEventListener("mousemove", onMouseMove);
+      const onMouseLeave = () => {
+        mouseX = rect.width / 2;
+        mouseY = rect.height / 2;
+        startLoop();
+      };
 
-      updatePosition();
+      elem.addEventListener("mouseenter", onMouseEnter);
+      elem.addEventListener("mousemove", onMouseMove, { passive: true });
+      elem.addEventListener("mouseleave", onMouseLeave);
 
-      return () => {
+      cleanups.push(() => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        elem.removeEventListener("mouseenter", onMouseEnter);
         elem.removeEventListener("mousemove", onMouseMove);
-      };
+        elem.removeEventListener("mouseleave", onMouseLeave);
+      });
     });
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
   }, []);
 
   return (
@@ -98,7 +137,7 @@ const SocialIcons = () => {
       </div>
       <a
         className="resume-button"
-        href="/Ashir_Resume2.pdf"
+        href="/Ashir_Resume_2.pdf"
         target="_blank"
         rel="noreferrer"
       >

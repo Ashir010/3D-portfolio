@@ -87,10 +87,10 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>2ND YEAR STUDENT</h3>
+              <h3>3RD YEAR STUDENT</h3>
               <h4>B.Tech Computer Science</h4>
               <p>
-                I am a 2nd-year B.Tech CSE student focused on learning by building
+                I am a 3rd-year B.Tech CSE student focused on learning by building
                 projects, improving problem-solving skills, and exploring modern
                 web technologies.
               </p>
@@ -128,7 +128,7 @@ const WhatIDo = () => {
               <h3>BUILD &amp; LEARN</h3>
               <h4>Projects and Practical Skills</h4>
               <p>
-                As a 2nd-year student, I build mini and full-stack projects to
+                As a 3rd-year student, I build mini and full-stack projects to
                 apply classroom concepts, strengthen coding fundamentals, and gain
                 hands-on experience with real development workflows.
               </p>
