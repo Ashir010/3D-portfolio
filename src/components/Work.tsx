@@ -1,42 +1,25 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
 
 const projects = [
   {
-    title: "Student Portfolio",
-    category: "Personal Website",
-    tools: "React, TypeScript, GSAP, Responsive UI",
-    image: "/images/student-portfolio.svg",
-    link: "https://github.com/Ashir010",
-  },
-  {
-    title: "Task Manager App",
-    category: "Productivity Web App",
-    tools: "JavaScript, Node.js, Express, MongoDB",
-    image: "/images/node.webp",
-    link: "https://github.com/Ashir010",
-  },
-  {
-    title: "Weather Dashboard",
-    category: "API Based Mini Project",
-    tools: "REST API, HTML/CSS, JavaScript, Data Handling",
-    image: "/images/weather-dashboard.svg",
-    link: "https://github.com/Ashir010",
-  },
-  {
-    title: "DSA Progress Tracker",
-    category: "Learning and Practice Tool",
-    tools: "React, Local Storage, Charts, Problem Tracking",
-    image: "/images/react.webp",
-    link: "https://github.com/Ashir010",
+    title: "ProMotion",
+    category: "Creative Video-Production Agency Website",
+    description:
+      "A single-page agency showcase built around a scroll-driven stacked-card deck across 6 specialist teams (3D, SaaS motion, editing, podcasts, UGC, and on-site shoots), paired with a validated dynamic enquiry API.",
+    tools:
+      "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Resend API",
+    image: "/images/promotion-preview.svg",
+    link: "https://github.com/Ashir010/PRO",
   },
 ];
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const hasMultiple = projects.length > 1;
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -68,23 +51,26 @@ const Work = () => {
         </h2>
 
         <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous project"
-            data-cursor="disable"
-          >
-            <MdArrowBack />
-          </button>
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next project"
-            data-cursor="disable"
-          >
-            <MdArrowForward />
-          </button>
+          {hasMultiple && (
+            <>
+              <button
+                className="carousel-arrow carousel-arrow-left"
+                onClick={goToPrev}
+                aria-label="Previous project"
+                data-cursor="disable"
+              >
+                <MdArrowBack />
+              </button>
+              <button
+                className="carousel-arrow carousel-arrow-right"
+                onClick={goToNext}
+                aria-label="Next project"
+                data-cursor="disable"
+              >
+                <MdArrowForward />
+              </button>
+            </>
+          )}
 
           {/* Slides */}
           <div className="carousel-track-container">
@@ -103,13 +89,27 @@ const Work = () => {
                       </div>
                       <div className="carousel-details">
                         <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
+                        <p className="carousel-category">{project.category}</p>
+                        {project.description && (
+                          <p className="carousel-description">
+                            {project.description}
+                          </p>
+                        )}
                         <div className="carousel-tools">
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="carousel-repo-link"
+                            data-cursor="disable"
+                          >
+                            View Repository <MdArrowOutward />
+                          </a>
+                        )}
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
@@ -125,19 +125,21 @@ const Work = () => {
             </div>
           </div>
 
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
+          {hasMultiple && (
+            <div className="carousel-dots">
+              {projects.map((_, index) => (
+                <button
+                  key={index}
+                  className={`carousel-dot ${
+                    index === currentIndex ? "carousel-dot-active" : ""
                   }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
-                data-cursor="disable"
-              />
-            ))}
-          </div>
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Go to project ${index + 1}`}
+                  data-cursor="disable"
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
