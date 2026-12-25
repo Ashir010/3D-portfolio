@@ -29,7 +29,7 @@ export function initialFX() {
       ease: "power3.out",
       y: 0,
       stagger: 0.02,
-      delay: 0.2,
+      delay: 0.05,
     }
   );
 
@@ -45,7 +45,7 @@ export function initialFX() {
       ease: "power3.out",
       y: 0,
       stagger: 0.02,
-      delay: 0.2,
+      delay: 0.05,
     }
   );
 
@@ -54,10 +54,10 @@ export function initialFX() {
     { opacity: 0, y: 30 },
     {
       opacity: 1,
-      duration: 1.0,
+      duration: 0.8,
       ease: "power1.inOut",
       y: 0,
-      delay: 0.6,
+      delay: 0.25,
     }
   );
   gsap.fromTo(
@@ -65,9 +65,9 @@ export function initialFX() {
     { opacity: 0 },
     {
       opacity: 1,
-      duration: 1.0,
+      duration: 0.6,
       ease: "power1.inOut",
-      delay: 0.1,
+      delay: 0,
     }
   );
 

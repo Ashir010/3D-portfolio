@@ -17,8 +17,8 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       isLoadedTimer = setTimeout(() => {
         setIsLoaded(true);
-      }, 1000);
-    }, 600);
+      }, 350);
+    }, 200);
     return () => {
       clearTimeout(loadedTimer);
       if (isLoadedTimer) clearTimeout(isLoadedTimer);
@@ -29,7 +29,7 @@ const Loading = ({ percent }: { percent: number }) => {
     if (!isLoaded) return;
     let cancelled = false;
     setClicked(true);
-    setTimeout(async () => {
+    const doneTimer = setTimeout(async () => {
       if (cancelled) return;
       try {
         const module = await import("./utils/initialFX");
@@ -39,9 +39,10 @@ const Loading = ({ percent }: { percent: number }) => {
       } finally {
         setIsLoading(false);
       }
-    }, 900);
+    }, 350);
     return () => {
       cancelled = true;
+      clearTimeout(doneTimer);
     };
   }, [isLoaded, setIsLoading]);
 
@@ -71,7 +72,7 @@ const Loading = ({ percent }: { percent: number }) => {
           </div>
         </div>
       </div>
-      <div className="loading-screen">
+      <div className={`loading-screen ${clicked ? "loading-screen-out" : ""}`}>
         <div className="loading-marquee">
           <Marquee>
             <span> Full Stack Developer</span> <span>Software Engineer</span>

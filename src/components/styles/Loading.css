@@ -8,6 +8,13 @@
   display: flex;
   place-items: center;
   justify-content: center;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.loading-screen-out {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .loading-button {
@@ -64,11 +71,9 @@
 
 .loading-clicked {
   transition-delay: 0ms;
-  transition-timing-function: cubic-bezier(0.33, 0.11, 1, 0.72);
-  transform: scale(1);
-  min-width: calc(100vw + 5000px);
-  border-radius: 5000px;
-  min-height: calc(100vh + 500px);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  transform: scale(1.06);
+  opacity: 0;
   box-shadow: none;
 }
 

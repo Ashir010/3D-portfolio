@@ -94,7 +94,7 @@ const Scene = () => {
           if (isDisposed) return;
           light.turnOnLights();
           animations.startIntro();
-        }, 2500);
+        }, 400);
       });
       window.addEventListener("resize", onResize, { passive: true });
     });
