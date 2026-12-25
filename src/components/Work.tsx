@@ -23,6 +23,15 @@ const projects = [
     image: "/images/internship-portal-preview.svg",
     link: "https://github.com/Ashir010/Java-Project",
   },
+  {
+    title: "AI Study Buddy (HackBMU 8.0)",
+    category: "Full-Stack AI Learning Platform",
+    description:
+      "Built for HackBMU 8.0—turns uploaded PDF study notes into structured summaries, auto-generated MCQ quizzes, and a bilingual (English & Hinglish) AI tutor chat powered by a full-stack React + Express/Prisma backend.",
+    tools: "React 18, Vite, PDF.js, Express 5, Prisma ORM, OpenAI API, Zod",
+    image: "/images/ai-study-buddy-preview.svg",
+    link: "https://github.com/Ashir010/HackBMU8.0",
+  },
 ];
 
 const Work = () => {
