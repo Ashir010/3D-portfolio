@@ -75,29 +75,34 @@ const Scene = () => {
       }
     };
 
-    loadCharacter().then((gltf) => {
-      if (isDisposed || !gltf) return;
-      const animations = setAnimations(gltf);
-      if (hoverDivRef.current) {
-        hoverCleanup = animations.hover(gltf, hoverDivRef.current);
-      }
-      mixer = animations.mixer;
-      loadedCharacter = gltf.scene;
-      scene.add(loadedCharacter);
-      setCharTimeline(loadedCharacter, camera);
-      setAllTimeline();
-      headBone = loadedCharacter.getObjectByName("spine006") || null;
-      screenLight = loadedCharacter.getObjectByName("screenlight") || null;
-      progress.loaded().then(() => {
-        if (isDisposed) return;
-        introTimer = setTimeout(() => {
+    loadCharacter()
+      .then((gltf) => {
+        if (isDisposed || !gltf) return;
+        const animations = setAnimations(gltf);
+        if (hoverDivRef.current) {
+          hoverCleanup = animations.hover(gltf, hoverDivRef.current);
+        }
+        mixer = animations.mixer;
+        loadedCharacter = gltf.scene;
+        scene.add(loadedCharacter);
+        setCharTimeline(loadedCharacter, camera);
+        setAllTimeline();
+        headBone = loadedCharacter.getObjectByName("spine006") || null;
+        screenLight = loadedCharacter.getObjectByName("screenlight") || null;
+        progress.loaded().then(() => {
           if (isDisposed) return;
-          light.turnOnLights();
-          animations.startIntro();
-        }, 400);
+          introTimer = setTimeout(() => {
+            if (isDisposed) return;
+            light.turnOnLights();
+            animations.startIntro();
+          }, 400);
+        });
+        window.addEventListener("resize", onResize, { passive: true });
+      })
+      .catch((err) => {
+        console.error("Failed to load 3D character:", err);
+        if (!isDisposed) progress.clear();
       });
-      window.addEventListener("resize", onResize, { passive: true });
-    });
 
     let mouse = { x: 0, y: 0 },
       interpolation = { x: 0.1, y: 0.2 };
@@ -172,6 +177,7 @@ const Scene = () => {
 
     return () => {
       isDisposed = true;
+      progress.cleanup();
       cancelAnimationFrame(rafId);
       clearTimeout(debounce);
       clearTimeout(introTimer);

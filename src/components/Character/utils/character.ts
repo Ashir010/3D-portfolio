@@ -2,6 +2,21 @@ import * as THREE from "three";
 import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { decryptFile } from "./decrypt";
 
+let cachedDecryptedBuffer: Promise<ArrayBuffer> | null = null;
+
+const getDecryptedCharacter = () => {
+  if (!cachedDecryptedBuffer) {
+    cachedDecryptedBuffer = decryptFile(
+      "/models/character.enc?v=2",
+      "MyCharacter12"
+    ).catch((err) => {
+      cachedDecryptedBuffer = null;
+      throw err;
+    });
+  }
+  return cachedDecryptedBuffer;
+};
+
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
@@ -15,10 +30,7 @@ const setCharacter = (
   const loadCharacter = () => {
     return new Promise<GLTF | null>(async (resolve, reject) => {
       try {
-        const encryptedBlob = await decryptFile(
-          "/models/character.enc?v=2",
-          "MyCharacter12"
-        );
+        const encryptedBlob = await getDecryptedCharacter();
         const blobUrl = URL.createObjectURL(new Blob([encryptedBlob]));
 
         let character: THREE.Object3D;

@@ -5,10 +5,18 @@ import { useLoading } from "../context/LoadingProvider";
 import Marquee from "react-fast-marquee";
 
 const Loading = ({ percent }: { percent: number }) => {
-  const { setIsLoading } = useLoading();
+  const { setIsLoading, setLoading } = useLoading();
   const [loaded, setLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
+
+  // Failsafe: never allow the site to stay stuck on the loading screen
+  useEffect(() => {
+    const failsafe = setTimeout(() => {
+      setLoading(100);
+    }, 6000);
+    return () => clearTimeout(failsafe);
+  }, [setLoading]);
 
   useEffect(() => {
     if (percent < 100) return;
@@ -17,8 +25,8 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       isLoadedTimer = setTimeout(() => {
         setIsLoaded(true);
-      }, 350);
-    }, 200);
+      }, 300);
+    }, 150);
     return () => {
       clearTimeout(loadedTimer);
       if (isLoadedTimer) clearTimeout(isLoadedTimer);
@@ -36,10 +44,12 @@ const Loading = ({ percent }: { percent: number }) => {
         module.initialFX?.();
       } catch (err) {
         console.error("Initial animation failed, continuing app load.", err);
+        document.body.style.overflowY = "auto";
       } finally {
+        document.body.style.overflowY = "auto";
         setIsLoading(false);
       }
-    }, 350);
+    }, 300);
     return () => {
       cancelled = true;
       clearTimeout(doneTimer);
@@ -106,28 +116,32 @@ const Loading = ({ percent }: { percent: number }) => {
 export default Loading;
 
 export const setProgress = (setLoading: (value: number) => void) => {
-  let percent: number = 0;
+  let percent = 0;
 
   let interval = setInterval(() => {
     if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
-      percent = percent + rand;
+      const rand = Math.max(1, Math.round(Math.random() * 5));
+      percent = Math.min(55, percent + rand);
       setLoading(percent);
     } else {
       clearInterval(interval);
       interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
+        percent = Math.min(92, percent + 1);
         setLoading(percent);
-        if (percent > 91) {
+        if (percent >= 92) {
           clearInterval(interval);
         }
-      }, 2000);
+      }, 600);
     }
-  }, 100);
+  }, 80);
 
   function clear() {
     clearInterval(interval);
     setLoading(100);
+  }
+
+  function cleanup() {
+    clearInterval(interval);
   }
 
   function loaded() {
@@ -135,14 +149,14 @@ export const setProgress = (setLoading: (value: number) => void) => {
       clearInterval(interval);
       interval = setInterval(() => {
         if (percent < 100) {
-          percent++;
+          percent = Math.min(100, percent + 5);
           setLoading(percent);
         } else {
-          resolve(percent);
           clearInterval(interval);
+          resolve(percent);
         }
-      }, 2);
+      }, 16);
     });
   }
-  return { loaded, percent, clear };
+  return { loaded, percent, clear, cleanup };
 };
