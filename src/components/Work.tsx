@@ -14,6 +14,15 @@ const projects = [
     image: "/images/promotion-preview.svg",
     link: "https://github.com/Ashir010/PRO",
   },
+  {
+    title: "Internship Management Portal",
+    category: "Java Desktop Application (MySQL Backed)",
+    description:
+      "A desktop portal for managing student internships end-to-end—covering internship listings, applications, resume uploads, daily logbooks, and status history with role-based login and BCrypt password hashing.",
+    tools: "Java 17, Swing, FlatLaf UI, MySQL (JDBC), Maven, jBCrypt",
+    image: "/images/internship-portal-preview.svg",
+    link: "https://github.com/Ashir010/Java-Project",
+  },
 ];
 
 const Work = () => {
