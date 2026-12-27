@@ -85,8 +85,8 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className={`loading-screen ${clicked ? "loading-screen-out" : ""}`}>
         <div className="loading-marquee">
           <Marquee>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
+            <span>Software Developer</span> <span>Software Developer</span>
+            <span>Software Developer</span> <span>Software Developer</span>
           </Marquee>
         </div>
         <div

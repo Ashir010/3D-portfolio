@@ -1,5 +1,7 @@
 import { PropsWithChildren } from "react";
 import "./styles/Landing.css";
+import { TbNotes } from "react-icons/tb";
+import HoverLinks from "./HoverLinks";
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
@@ -13,17 +15,21 @@ const Landing = ({ children }: PropsWithChildren) => {
               <br />
               <span>KULSHRESTHA</span>
             </h1>
+            <a
+              className="landing-resume-button"
+              href="/Ashir_Resume_2.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <HoverLinks text="VIEW RESUME" />
+              <span>
+                <TbNotes />
+              </span>
+            </a>
           </div>
           <div className="landing-info">
-            <h3>Aspiring</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Full Stack</div>
-              <div className="landing-h2-2">Software</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Developer</div>
-              <div className="landing-h2-info-1">Engineer</div>
-            </h2>
+            <h3>Software</h3>
+            <h2>Developer</h2>
           </div>
         </div>
         {children}

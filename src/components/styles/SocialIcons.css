@@ -43,44 +43,6 @@
   will-change: left, top;
   transition: transform 0.3s ease-out;
 }
-.resume-button {
-  position: absolute;
-  z-index: 99;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  bottom: 40px;
-  right: 0;
-  width: auto;
-  text-wrap: nowrap;
-  letter-spacing: 1px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--backgroundColor);
-  background-color: var(--accentColor);
-  border: 1px solid var(--accentColor);
-  border-radius: 999px;
-  padding: 10px 14px;
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s;
-  transform-origin: left bottom;
-  transform: translateX(100%) rotateZ(-90deg);
-}
-.resume-button:hover {
-  color: var(--backgroundColor);
-  background-color: #9af4e5;
-  border-color: #9af4e5;
-}
-.resume-button .hover-link:hover .hover-in {
-  color: var(--backgroundColor);
-}
-div.resume-button span {
-  color: var(--backgroundColor);
-  font-size: 17px;
-  display: flex;
-  align-items: center;
-}
 .check-line {
   position: fixed;
   top: 655px;
@@ -97,15 +59,5 @@ div.resume-button span {
   }
   .social-icons a {
     font-size: 28px;
-  }
-}
-@media only screen and (min-width: 768px) {
-  .resume-button {
-    transform: none;
-    font-size: 15px;
-    line-height: 18px;
-  }
-  div.resume-button span {
-    font-size: 19px;
   }
 }
