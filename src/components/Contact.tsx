@@ -21,11 +21,11 @@ const Contact = () => {
             </p>
             <h4>Education</h4>
             <p>
-              PGPWE (MBA), Indian Institute of Management, Lucknow — 2021–2023
+              Ryan International School — 2012–2024
             </p>
             <p>
-              B.Tech Computer Science, Manav Rachna Educational Institutions —
-              2009–2013
+              B.Tech Artificial Intelligence and Machine Learning, Manav Rachna
+              University — 2024–2028
             </p>
           </div>
           <div className="contact-box">
