@@ -103,6 +103,7 @@ const SocialIcons = () => {
             href="https://github.com/Ashir010"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub profile"
           >
             <FaGithub />
           </a>
@@ -112,6 +113,7 @@ const SocialIcons = () => {
             href="https://www.linkedin.com/in/ashir-kulshrestha-bb416536a/"
             target="_blank"
             rel="noreferrer"
+            aria-label="LinkedIn profile"
           >
             <FaLinkedinIn />
           </a>
@@ -121,6 +123,7 @@ const SocialIcons = () => {
             href="https://www.youtube.com/@Leftbraincoder"
             target="_blank"
             rel="noreferrer"
+            aria-label="YouTube channel"
           >
             <FaYoutube />
           </a>
@@ -130,6 +133,7 @@ const SocialIcons = () => {
             href="https://www.instagram.com/kulshrestha_ashir2006/"
             target="_blank"
             rel="noreferrer"
+            aria-label="Instagram profile"
           >
             <FaInstagram />
           </a>
@@ -141,7 +145,7 @@ const SocialIcons = () => {
         target="_blank"
         rel="noreferrer"
       >
-        <HoverLinks text="RESUME" />
+        <HoverLinks text="VIEW RESUME" />
         <span>
           <TbNotes />
         </span>

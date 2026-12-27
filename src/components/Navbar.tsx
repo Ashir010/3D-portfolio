@@ -63,15 +63,6 @@ const Navbar = () => {
         <a href="/#" className="navbar-title" data-cursor="disable">
           AM
         </a>
-        <a
-          href="https://www.linkedin.com/in/ashir-kulshrestha-bb416536a/"
-          className="navbar-connect"
-          data-cursor="disable"
-          target="_blank"
-          rel="noreferrer"
-        >
-          linkedin.com/in/ashir-kulshrestha-bb416536a
-        </a>
         <ul>
           <li>
             <a data-href="#about" href="#about">
@@ -85,7 +76,7 @@ const Navbar = () => {
           </li>
           <li>
             <a data-href="#achievement" href="#achievement">
-              <HoverLinks text="ACHIEVEMENT" />
+              <HoverLinks text="ACHIEVEMENTS" />
             </a>
           </li>
           <li>
