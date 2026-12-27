@@ -30,6 +30,10 @@
   font-weight: 600;
   cursor: pointer;
 }
+.header ul a {
+  color: #e2e8f0;
+  font-weight: 500;
+}
 .navbar-connect {
   position: absolute;
   display: none;

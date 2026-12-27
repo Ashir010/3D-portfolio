@@ -28,10 +28,7 @@ const WhatIDo = () => {
     <div className="whatIDO">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
-          <div>
-            I<span className="do-h2"> DO</span>
-          </div>
+          What I <span className="do-h2">Do</span>
         </h2>
       </div>
       <div className="what-box">
