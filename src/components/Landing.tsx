@@ -2,6 +2,7 @@ import { PropsWithChildren } from "react";
 import "./styles/Landing.css";
 import { TbNotes } from "react-icons/tb";
 import HoverLinks from "./HoverLinks";
+import SocialIcons from "./SocialIcons";
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
@@ -23,6 +24,7 @@ const Landing = ({ children }: PropsWithChildren) => {
                 <TbNotes />
               </span>
             </a>
+            <SocialIcons />
           </div>
         </div>
         {children}

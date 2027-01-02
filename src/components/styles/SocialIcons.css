@@ -1,21 +1,11 @@
 .icons-section {
-  position: fixed;
-  max-width: var(--cMaxWidth);
-  width: var(--cWidth);
-  bottom: 0;
-  z-index: 99;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: 8px;
 }
 .social-icons {
-  position: absolute;
-  left: -20px;
-  bottom: 20px;
-  display: none;
-  flex-direction: column;
+  display: flex;
+  width: fit-content;
+  margin-left: -10px;
   gap: 8px;
-  z-index: 999;
-  padding: 10px;
 }
 .social-icons span {
   width: 50px;
@@ -47,10 +37,6 @@
   z-index: 99999;
 }
 @media only screen and (min-width: 900px) {
-  .social-icons {
-    display: flex;
-    gap: 20px;
-  }
   .social-icons a {
     font-size: 28px;
   }

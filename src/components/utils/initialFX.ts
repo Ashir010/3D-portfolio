@@ -13,7 +13,7 @@ export function initialFX() {
   });
 
   gsap.fromTo(
-    [".landing-info", ".header", ".icons-section", ".nav-fade"],
+    [".landing-info", ".header", ".nav-fade"],
     { opacity: 0 },
     {
       opacity: 1,
