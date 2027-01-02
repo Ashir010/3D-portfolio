@@ -19,10 +19,11 @@
   z-index: 9;
 }
 .what-box h2 {
-  font-size: calc(4vw + 25px);
-  line-height: calc(4vw + 20px);
+  /* The seated character takes up more horizontal space on taller screens. */
+  font-size: clamp(40px, 7vw - 3vh, 7rem);
+  line-height: 1;
   font-weight: 600;
-  margin-right: 10%;
+  margin-right: auto;
   margin-bottom: 100px;
 }
 
@@ -236,15 +237,7 @@
   border: 1px solid #ffffff50;
   border-radius: 30px;
 }
-@media only screen and (max-width: 1600px) {
-  .what-box h2 {
-    margin-right: 18%;
-  }
-}
 @media only screen and (max-width: 1400px) {
-  .what-box h2 {
-    margin-right: 20%;
-  }
   .what-box-in {
     height: 400px;
   }
@@ -281,6 +274,11 @@
   }
 }
 @media only screen and (max-width: 1024px) {
+  .what-box h2 {
+    font-size: calc(4vw + 25px);
+    line-height: calc(4vw + 20px);
+    margin-right: 20%;
+  }
   .whatIDO {
     height: auto;
     padding: 50px 0px;
@@ -380,11 +378,5 @@
   .what-box {
     max-width: calc(100% - 25px);
     margin: 0;
-  }
-}
-@media only screen and (min-width: 1950px) {
-  .what-box h2 {
-    font-size: 7rem;
-    line-height: 6.8rem;
   }
 }
