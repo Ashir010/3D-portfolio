@@ -1,4 +1,3 @@
-import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
 
@@ -13,33 +12,8 @@ export function initialFX() {
     delay: 1,
   });
 
-  const landingText = new SplitText(
-    [
-      ".landing-info h3",
-      ".landing-info h2",
-      ".landing-intro h2",
-      ".landing-intro h1",
-    ],
-    {
-      type: "chars,lines",
-      linesClass: "split-line",
-    }
-  );
   gsap.fromTo(
-    landingText.chars,
-    { opacity: 0, y: 80 },
-    {
-      opacity: 1,
-      duration: 1.0,
-      ease: "power3.out",
-      y: 0,
-      stagger: 0.02,
-      delay: 0.05,
-    }
-  );
-
-  gsap.fromTo(
-    [".header", ".icons-section", ".nav-fade"],
+    [".landing-info", ".header", ".icons-section", ".nav-fade"],
     { opacity: 0 },
     {
       opacity: 1,
