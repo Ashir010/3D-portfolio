@@ -14,7 +14,7 @@ const Landing = ({ children }: PropsWithChildren) => {
             <p className="landing-role">Software Developer</p>
             <a
               className="landing-resume-button"
-              href="/Ashir_Resume_2.pdf"
+              href="/Ashir_Kulshrestha_Resume.pdf"
               target="_blank"
               rel="noreferrer"
             >
