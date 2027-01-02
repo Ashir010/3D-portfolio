@@ -10,11 +10,11 @@ const Landing = ({ children }: PropsWithChildren) => {
         <div className="landing-container">
           <div className="landing-intro">
             <h2>Hello! I'm</h2>
-            <h1>
-              ASHIR
-              <br />
-              <span>KULSHRESTHA</span>
-            </h1>
+            <h1>Ashir Kulshrestha</h1>
+          </div>
+          <div className="landing-info">
+            <h3>Software</h3>
+            <h2>Developer</h2>
             <a
               className="landing-resume-button"
               href="/Ashir_Resume_2.pdf"
@@ -26,10 +26,6 @@ const Landing = ({ children }: PropsWithChildren) => {
                 <TbNotes />
               </span>
             </a>
-          </div>
-          <div className="landing-info">
-            <h3>Software</h3>
-            <h2>Developer</h2>
           </div>
         </div>
         {children}
